@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.4" />
+
+    <!-- Transitive Abhaengigkeiten des PowerShell-SDK auf gepatchte Versionen anheben
+         (sonst NuGet-Warnungen NU1902/NU1903 wegen bekannter Sicherheitsluecken) -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.*" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.*" />
+  </ItemGroup>
+
+</Project>
