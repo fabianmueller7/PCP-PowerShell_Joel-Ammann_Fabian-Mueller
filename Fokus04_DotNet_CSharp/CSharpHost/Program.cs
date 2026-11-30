@@ -1,24 +1,21 @@
 // Fokuspunkt 4: Integration mit .NET und C#
 // Teil 2: PowerShell-Code aus einer C#-Konsolenanwendung ausführen
+// (derselbe Code wie in ../DotNetInPowerShell.ps1)
 //
 // Ausführen (.NET 10 SDK):  dotnet run
 
 using System.Management.Automation;
 
 using var ps = PowerShell.Create();
-var results = ps.AddScript("Get-Date").Invoke();
+var results = ps.AddScript("""
+    [System.Math]::Sqrt(2)
+    $list = [System.Collections.Generic.List[int]]::new()
+    $list.Add(42)
+    $list.Add(7)
+    $list.Count
+    (Get-Date).AddDays(7).DayOfWeek
+    (Get-Date).GetType().FullName
+    """).Invoke();
 
 foreach (PSObject result in results)
-{
-    // Das Resultat ist ein echtes .NET-Objekt (System.DateTime), kein Text
-    var date = (DateTime)result.BaseObject;
-    Console.WriteLine($"Get-Date aus PowerShell: {date}");
-    Console.WriteLine($"Wochentag in C#:         {date.DayOfWeek}");
-}
-
-// Nicht-terminierende Fehler landen im Error-Stream (siehe Fokuspunkt Fehlermodell)
-if (ps.HadErrors)
-{
-    foreach (var error in ps.Streams.Error)
-        Console.WriteLine($"Fehler: {error}");
-}
+    Console.WriteLine(result);

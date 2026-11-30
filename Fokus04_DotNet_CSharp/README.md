@@ -25,7 +25,7 @@ Beim ersten `dotnet run` werden die NuGet-Pakete heruntergeladen, das dauert ein
 
 ## Erwartete Ausgabe
 
-Teil 1 (der Wochentag hängt vom aktuellen Datum ab):
+Teil 1 und Teil 2 (der Wochentag hängt vom aktuellen Datum ab):
 
 ```
 1.4142135623730951
@@ -34,9 +34,4 @@ Monday
 System.DateTime
 ```
 
-Teil 2 (Datumsformat und Wochentag hängen vom aktuellen Datum und von der Spracheinstellung ab):
-
-```
-Get-Date aus PowerShell: 30.11.2026 12:10:00
-Wochentag in C#:         Monday
-```
+Teil 2 liefert dieselbe Ausgabe wie Teil 1, weil C# denselben PowerShell-Code ausführt.
