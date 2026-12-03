@@ -1,9 +1,3 @@
-// Fokuspunkt 4: Integration mit .NET und C#
-// Teil 2: PowerShell-Code aus einer C#-Konsolenanwendung ausführen
-// (derselbe Code wie in ../DotNetInPowerShell.ps1)
-//
-// Ausführen (.NET 10 SDK):  dotnet run
-
 using System.Management.Automation;
 
 using var ps = PowerShell.Create();
@@ -15,7 +9,7 @@ var results = ps.AddScript("""
     $list.Count
     (Get-Date).AddDays(7).DayOfWeek
     (Get-Date).GetType().FullName
-    """).Invoke();
+    """).Invoke();  //synchron -> geht auch asynchron
 
 foreach (PSObject result in results)
     Console.WriteLine(result);
